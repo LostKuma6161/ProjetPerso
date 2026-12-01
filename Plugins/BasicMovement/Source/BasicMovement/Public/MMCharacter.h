@@ -5,6 +5,7 @@
 #include "InputActionValue.h"
 #include "MMCharacter.generated.h"
 
+class UMMTrajectoryComponent;
 class UMMMovementSettings;
 class UCharacterTrajectoryComponent;
 class UInputAction;
@@ -27,7 +28,8 @@ class BASICMOVEMENT_API AMMCharacter : public ACharacter
 
 public:
 	AMMCharacter();
-
+	
+	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	
 	/** Applique les reglages du DataAsset au CharacterMovementComponent */
@@ -49,6 +51,13 @@ protected:
 	void StartRun(const FInputActionValue& Value);
 	void StopRun(const FInputActionValue& Value);
 	
+	/** Dessine la trajectoire (passee et predite) dans le monde */
+	void DrawTrajectoryDebug() const;
+	
+	/** Active le dessin de la trajectoire pour verifier qu'elle suit le mouvement */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	bool bDrawTrajectoryDebug = true;
+	
 	/** Etat de deplacement actuel */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Movement")
 	EMMGait CurrentGait = EMMGait::Walk;
@@ -62,7 +71,7 @@ protected:
 	
 	/** Composant de trajectoire (Motion Trajectory) */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Motion Matching")
-	TObjectPtr<UCharacterTrajectoryComponent> TrajectoryComponent;
+	TObjectPtr<UMMTrajectoryComponent> TrajectoryComponent;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<USpringArmComponent> CameraBoom;

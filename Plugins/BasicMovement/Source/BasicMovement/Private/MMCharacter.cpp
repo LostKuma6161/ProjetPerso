@@ -11,6 +11,9 @@
 #include "MMMovementSettings.h"
 #include "InputAction.h"
 #include "MMInputConfig.h"
+#include "DrawDebugHelpers.h"
+#include "Engine/World.h"
+#include "MMTrajectoryComponent.h"
 #include "InputMappingContext.h"
 
 AMMCharacter::AMMCharacter()
@@ -42,7 +45,7 @@ AMMCharacter::AMMCharacter()
 	FollowCamera->bUsePawnControlRotation = false;
 
 	// Trajectoire pour Pose Search
-	TrajectoryComponent = CreateDefaultSubobject<UCharacterTrajectoryComponent>(TEXT("TrajectoryComponent"));
+	TrajectoryComponent = CreateDefaultSubobject<UMMTrajectoryComponent>(TEXT("TrajectoryComponent"));
 }
 
 void AMMCharacter::BeginPlay()
@@ -164,4 +167,27 @@ void AMMCharacter::StartRun(const FInputActionValue& Value)
 void AMMCharacter::StopRun(const FInputActionValue& Value)
 {
 	SetGait(EMMGait::Walk);
+}
+
+void AMMCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	if (bDrawTrajectoryDebug)
+	{
+		DrawTrajectoryDebug();
+	}
+}
+
+void AMMCharacter::DrawTrajectoryDebug() const
+{
+#if ENABLE_DRAW_DEBUG
+	if (!TrajectoryComponent)
+	{
+		return;
+	}
+
+	UTransformTrajectoryBlueprintLibrary::DebugDrawTrajectory(
+		TrajectoryComponent->GetTrajectory(), GetWorld(), 1.f, 0.f);
+#endif
 }
