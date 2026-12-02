@@ -36,6 +36,22 @@ public:
 	/** Copie de la trajectoire, a brancher sur le noeud Motion Matching */
 	UPROPERTY(BlueprintReadOnly, Category = "Motion Matching")
 	FTransformTrajectory Trajectory;
+	
+	/** Ecart (deg) entre la camera et le corps, limite et lisse */
+	UPROPERTY(BlueprintReadOnly, Category = "Aim")
+	float AimYaw = 0.f;
+
+	/** Rotation a appliquer a CHAQUE os de colonne (AimYaw divise par 3) */
+	UPROPERTY(BlueprintReadOnly, Category = "Aim")
+	float SpineTwistYaw = 0.f;
+
+	/** Torsion maximale du haut du corps (deg) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aim", meta = (ClampMin = "0", ClampMax = "180"))
+	float MaxSpineTwist = 60.f;
+
+	/** Vitesse de lissage de la rotation du haut du corps */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aim", meta = (ClampMin = "0"))
+	float AimInterpSpeed = 10.f;
 
 private:
 	TWeakObjectPtr<UMMTrajectoryComponent> TrajectoryComponent;

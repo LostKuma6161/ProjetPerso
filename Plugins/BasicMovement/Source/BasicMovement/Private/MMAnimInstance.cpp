@@ -47,4 +47,15 @@ void UMMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		Trajectory = TrajectoryComponent->GetTrajectory();
 	}
+
+	// Ecart entre la direction de la camera et celle du corps
+	const float AimWorldYaw = OwnerCharacter->GetBaseAimRotation().Yaw;
+	const float BodyYaw = OwnerCharacter->GetActorRotation().Yaw;
+	const float DeltaYaw = FRotator::NormalizeAxis(AimWorldYaw - BodyYaw);
+
+	const float TargetYaw = FMath::Clamp(DeltaYaw, -MaxSpineTwist, MaxSpineTwist);
+	AimYaw = FMath::FInterpTo(AimYaw, TargetYaw, DeltaSeconds, AimInterpSpeed);
+
+	// Repartie egalement sur 5 os (spine_01, 02, 03, neck_01, neck_02)
+	SpineTwistYaw = AimYaw / 5.f;
 }
