@@ -95,6 +95,8 @@ void AMMCharacter::ApplyMovementSettings()
 	MoveComp->MaxAcceleration = MovementSettings->MaxAcceleration;
 	MoveComp->BrakingDecelerationWalking = MovementSettings->BrakingDeceleration;
 	MoveComp->RotationRate = FRotator(0.f, MovementSettings->RotationRateYaw, 0.f);
+	MoveComp->JumpZVelocity = MovementSettings->JumpZVelocity;
+	MoveComp->AirControl = MovementSettings->AirControl;
 }
 
 void AMMCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -120,6 +122,11 @@ void AMMCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		{
 			EIC->BindAction(InputConfig->SprintAction, ETriggerEvent::Started, this, &AMMCharacter::StartRun);
 			EIC->BindAction(InputConfig->SprintAction, ETriggerEvent::Completed, this, &AMMCharacter::StopRun);
+		}
+		if (InputConfig->JumpAction)
+		{
+			EIC->BindAction(InputConfig->JumpAction, ETriggerEvent::Started, this, &AMMCharacter::StartJump);
+			EIC->BindAction(InputConfig->JumpAction, ETriggerEvent::Completed, this, &AMMCharacter::StopJump);
 		}
 	}
 }
@@ -190,4 +197,14 @@ void AMMCharacter::DrawTrajectoryDebug() const
 	UTransformTrajectoryBlueprintLibrary::DebugDrawTrajectory(
 		TrajectoryComponent->GetTrajectory(), GetWorld(), 1.f, 0.f);
 #endif
+}
+
+void AMMCharacter::StartJump(const FInputActionValue& Value)
+{
+	Jump();
+}
+
+void AMMCharacter::StopJump(const FInputActionValue& Value)
+{
+	StopJumping();
 }

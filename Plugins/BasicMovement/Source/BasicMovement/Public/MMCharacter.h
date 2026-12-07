@@ -50,6 +50,8 @@ protected:
 	void Look(const FInputActionValue& Value);
 	void StartRun(const FInputActionValue& Value);
 	void StopRun(const FInputActionValue& Value);
+	void StartJump(const FInputActionValue& Value);
+	void StopJump(const FInputActionValue& Value);
 	
 	/** Dessine la trajectoire (passee et predite) dans le monde */
 	void DrawTrajectoryDebug() const;

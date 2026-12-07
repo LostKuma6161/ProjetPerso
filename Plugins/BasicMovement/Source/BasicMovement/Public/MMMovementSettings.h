@@ -29,4 +29,12 @@ public:
 	/** Vitesse de rotation vers la direction du mouvement (deg/s) */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rotation", meta = (ClampMin = "0"))
 	float RotationRateYaw = 500.f;
+	
+	/** Vitesse verticale initiale du saut (cm/s) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jump", meta = (ClampMin = "0"))
+	float JumpZVelocity = 500.f;
+
+	/** Controle en l'air (0 = aucun, 1 = total) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jump", meta = (ClampMin = "0", ClampMax = "1"))
+	float AirControl = 0.35f;
 };

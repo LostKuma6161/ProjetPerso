@@ -39,6 +39,8 @@ void UMMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		GroundSpeed = MoveComp->Velocity.Size2D();
 		bIsMoving = GroundSpeed > 3.f;
+		bIsFalling = MoveComp->IsFalling();
+		VerticalSpeed = MoveComp->Velocity.Z;
 	}
 
 	Gait = OwnerCharacter->GetGait();
