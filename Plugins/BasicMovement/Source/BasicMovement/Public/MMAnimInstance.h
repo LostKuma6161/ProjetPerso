@@ -33,6 +33,10 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "Motion Matching")
 	bool bIsFalling = false;
 
+	/** Vrai si le personnage est accroupi */
+	UPROPERTY(BlueprintReadOnly, Category = "Motion Matching")
+	bool bIsCrouching = false;
+	
 	/** Vitesse verticale (positive = monte, negative = descend) */
 	UPROPERTY(BlueprintReadOnly, Category = "Motion Matching")
 	float VerticalSpeed = 0.f;

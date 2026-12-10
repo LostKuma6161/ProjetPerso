@@ -40,6 +40,7 @@ void UMMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		GroundSpeed = MoveComp->Velocity.Size2D();
 		bIsMoving = GroundSpeed > 3.f;
 		bIsFalling = MoveComp->IsFalling();
+		bIsCrouching = MoveComp->IsCrouching();
 		VerticalSpeed = MoveComp->Velocity.Z;
 	}
 

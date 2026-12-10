@@ -33,6 +33,7 @@ AMMCharacter::AMMCharacter()
 	MoveComp->MaxWalkSpeed = 500.f;
 	MoveComp->MaxAcceleration = 1500.f;
 	MoveComp->BrakingDecelerationWalking = 1500.f;
+	MoveComp->NavAgentProps.bCanCrouch = true;
 
 	// Camera
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -128,6 +129,11 @@ void AMMCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 			EIC->BindAction(InputConfig->JumpAction, ETriggerEvent::Started, this, &AMMCharacter::StartJump);
 			EIC->BindAction(InputConfig->JumpAction, ETriggerEvent::Completed, this, &AMMCharacter::StopJump);
 		}
+		if (InputConfig->CrouchAction)
+		{
+			EIC->BindAction(InputConfig->CrouchAction, ETriggerEvent::Started, this, &AMMCharacter::StartCrouch);
+			EIC->BindAction(InputConfig->CrouchAction, ETriggerEvent::Completed, this, &AMMCharacter::StopCrouch);
+		}
 	}
 }
 
@@ -207,4 +213,14 @@ void AMMCharacter::StartJump(const FInputActionValue& Value)
 void AMMCharacter::StopJump(const FInputActionValue& Value)
 {
 	StopJumping();
+}
+
+void AMMCharacter::StartCrouch(const FInputActionValue& Value)
+{
+	Crouch();
+}
+
+void AMMCharacter::StopCrouch(const FInputActionValue& Value)
+{
+	UnCrouch();
 }
